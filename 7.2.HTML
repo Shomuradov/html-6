@@ -1,0 +1,43 @@
+<input type="text">
+<button onclick="yaratish()">Save</button>
+
+<script>
+function yaratish(){
+
+    let div = document.createElement('div')
+
+    // matnni span ichiga joylaymiz
+    let span = document.createElement('span')
+    span.innerHTML = document.getElementsByTagName('input')[0].value
+    span.style.display = "none"   // boshida yashirin
+
+    // DELETE tugma
+    let del = document.createElement('button')
+    del.innerHTML = "Delete"
+    del.addEventListener('click', () => {
+        div.remove()
+    })
+
+    // SHOW tugma
+    let show = document.createElement('button')
+    show.innerHTML = "Show"
+    show.addEventListener('click', () => {
+
+        if(span.style.display == "none"){
+            span.style.display = "inline"
+            show.innerHTML = "Hide"
+        }
+        else{
+            span.style.display = "none"
+            show.innerHTML = "Show"
+        }
+
+    })
+
+    div.appendChild(show)
+    div.appendChild(del)
+    div.appendChild(span)
+
+    document.body.appendChild(div)
+}
+</script>
